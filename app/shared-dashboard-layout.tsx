@@ -10,7 +10,7 @@ import {
   LogOut, LayoutDashboard, TrendingDown, Archive,
   Factory, ShoppingBag, Users2, Store, ClipboardList, Settings, MessageSquare,
   Package, RotateCw, Eye, Calendar, Zap, BarChart3,
-  Target, DollarSign, Receipt, Users, Briefcase, Calculator, Menu, X, HardDrive
+  DollarSign, Receipt, Users, Briefcase, Calculator, Menu, X, HardDrive
   , ChevronDown, ChevronRight, Coffee
 } from 'lucide-react';
 
@@ -98,7 +98,7 @@ export default function GenericDashboardLayout({ children }: { children: ReactNo
         { href: '/dashboard/outlets/cash-handover', label: 'Setoran', icon: DollarSign },
         { href: '/dashboard/wages', label: 'Gajian', icon: DollarSign },
         { href: '/dashboard/bonus-calculator', label: 'Bonus Calculator', icon: Calculator },
-        { href: '/dashboard/outlets/performance', label: 'Performance', icon: Target },
+        { href: '/dashboard/outlets/performance/network', label: 'Performa', icon: BarChart3 },
       ],
     },
 
