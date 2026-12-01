@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useRef } from 'react';
+import { Calendar, ChevronDown } from 'lucide-react';
 
 export type Mode = 'harian' | 'bulanan';
 export type MonthlyRank = 'omzet' | 'produktivitas';
@@ -140,8 +141,9 @@ function PeriodPicker({
 
   return (
     <label
-      className="relative inline-flex cursor-pointer items-center gap-2"
-      title={kind === 'date' ? 'Pilih tanggal' : 'Pilih bulan'}
+      className="relative inline-flex cursor-pointer items-center gap-2 rounded-[8px] px-3 py-1.5 transition-colors focus-within:border-cyan-400/70 hover:border-white/25"
+      style={{ background: '#17171a', border: '1px solid #2a2a2e' }}
+      title={kind === 'date' ? 'Pilih tanggal laporan' : 'Pilih bulan laporan'}
       onClick={() => {
         const input = inputRef.current as (HTMLInputElement & { showPicker?: () => void }) | null;
         if (!input) return;
@@ -152,7 +154,14 @@ function PeriodPicker({
         }
       }}
     >
-      <span className="text-[13px] text-slate-400">{label}</span>
+      <Calendar size={15} className="shrink-0 text-slate-400" />
+      <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-slate-500">
+        {kind === 'date' ? 'Tanggal' : 'Bulan'}
+      </span>
+      <span className="whitespace-nowrap text-[13px] font-semibold text-white">
+        {label || (kind === 'date' ? 'Pilih tanggal' : 'Pilih bulan')}
+      </span>
+      <ChevronDown size={14} className="shrink-0 text-slate-500" />
       <input
         ref={inputRef}
         type={kind}
@@ -292,9 +301,9 @@ export default function NetworkPerformanceView({
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
             {mode === 'harian' ? (
-              <PeriodPicker kind="date" value={date} label={formatDateLabel(date)} onChange={onDateChange} />
+              <PeriodPicker key="date-picker" kind="date" value={date} label={formatDateLabel(date)} onChange={onDateChange} />
             ) : (
-              <PeriodPicker kind="month" value={month} label={formatMonthLabel(month)} onChange={onMonthChange} />
+              <PeriodPicker key="month-picker" kind="month" value={month} label={formatMonthLabel(month)} onChange={onMonthChange} />
             )}
             <ModeToggle mode={mode} onChange={onModeChange} />
           </div>
